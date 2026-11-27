@@ -199,7 +199,37 @@
   .demo-note { font-size: 13px; color: var(--muted); margin: 12px 0 0; }
   .status { font-size: 14px; color: var(--ink-2); margin: 0 0 12px; min-height: 1.4em; }
 
+
+  /* Experience timeline */
+  .tl { list-style: none; margin: 0; padding: 0; }
+  .tl-item { position: relative; display: grid; grid-template-columns: 56px 1fr; gap: 0 22px;
+             padding: 0 0 40px 44px; }
+  .tl-item::before { content: ""; position: absolute; left: 11px; top: 26px; bottom: -4px; width: 2px;
+                     background: linear-gradient(var(--accent), var(--line)); }
+  .tl-item:last-child::before { display: none; }
+  .tl-item:last-child { padding-bottom: 8px; }
+  .tl-dot { position: absolute; left: 0; top: 4px; width: 24px; height: 24px; border-radius: 50%;
+            border: 2px solid var(--accent); background: var(--bg); }
+  .tl-dot::after { content: ""; position: absolute; inset: 4px; border-radius: 50%; background: var(--accent); }
+  .tl-logo { width: 56px; height: 56px; border-radius: 12px; display: grid; place-items: center;
+             background: linear-gradient(135deg, var(--accent-strong), var(--accent)); color: var(--accent-ink);
+             font: 700 24px/1 Fraunces, Georgia, serif; box-shadow: var(--shadow); }
+  .tl-body h3 { margin: 2px 0 6px; font-size: 18px; font-weight: 600; }
+  .tl-meta { margin: 0 0 10px; color: var(--ink-2); font-size: 15px; }
+  .tl-meta span { color: var(--muted); }
+  .tl-sum { margin: 0 0 8px; color: var(--ink-2); font-size: 16px; }
+  .tl details summary { list-style: none; cursor: pointer; color: var(--accent); font-weight: 600;
+                        font-size: 15px; display: inline-block; padding: 2px 0; }
+  .tl details summary::-webkit-details-marker { display: none; }
+  .tl details summary:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .tl details .less, .tl details[open] .more { display: none; }
+  .tl details[open] .less { display: inline; }
+  .tl details ul { margin: 8px 0 4px; padding-left: 18px; color: var(--ink-2); font-size: 15px; }
+  .tl details li { margin-bottom: 6px; }
+
   @media (max-width: 820px) {
+    .tl-item { grid-template-columns: 1fr; padding-left: 38px; }
+    .tl-logo { width: 44px; height: 44px; font-size: 19px; margin-bottom: 10px; }
     .demo-grid { grid-template-columns: 1fr; }
     .kpis { grid-template-columns: 1fr 1fr; }
     .kpi.main { grid-column: 1 / -1; }
@@ -279,44 +309,59 @@
   <div class="wrap">
     <h2>Experience</h2>
     <p class="section-sub">Where I've used data to save time, fix inconsistencies and support real decisions.</p>
-    <div class="timeline">
-      <div class="role">
-        <div class="when">May 2025 – Aug 2026<br>Burnaby, BC</div>
-        <div>
+    <ol class="tl">
+      <li class="tl-item">
+        <span class="tl-dot" aria-hidden="true"></span>
+        <div class="tl-logo" aria-hidden="true">G</div>
+        <div class="tl-body">
           <h3>Data Analyst Intern</h3>
-          <p class="org">Geotab</p>
-          <ul>
-            <li>Found a revenue reporting process that took 100+ hours of manual work a month, and built a Python and BigQuery solution that automated 14 of its 23 steps, cutting manual effort by 61%.</li>
-            <li>Uncovered inconsistent definitions across 280+ revenue metrics in 8 business areas, then led a cross-functional effort to standardise them into a single source of truth now used by 50+ stakeholders.</li>
-            <li>Designed and maintained 4+ production Apache Superset dashboards for Revenue Operations, Sales and Finance.</li>
-            <li>Turned vague business questions into analysis plans and presented the findings to align teams on process decisions.</li>
-          </ul>
+          <p class="tl-meta">Geotab · Burnaby, BC <span>| May 2025 – Aug 2026</span></p>
+          <p class="tl-sum">Automated revenue reporting with Python and BigQuery, cutting 100+ hours of monthly manual work by 61%.</p>
+          <details>
+            <summary><span class="more">More</span><span class="less">Less</span></summary>
+            <ul>
+              <li>Found a revenue reporting process that took 100+ hours of manual work a month, and built a Python and BigQuery solution that automated 14 of its 23 steps, cutting manual effort by 61%.</li>
+              <li>Uncovered inconsistent definitions across 280+ revenue metrics in 8 business areas, then led a cross-functional effort to standardise them into a single source of truth now used by 50+ stakeholders.</li>
+              <li>Designed and maintained 4+ production Apache Superset dashboards for Revenue Operations, Sales and Finance.</li>
+              <li>Turned vague business questions into analysis plans and presented the findings to align teams on process decisions.</li>
+            </ul>
+          </details>
         </div>
-      </div>
-      <div class="role">
-        <div class="when">Nov 2022 – present<br>Remote</div>
-        <div>
+      </li>
+      <li class="tl-item">
+        <span class="tl-dot" aria-hidden="true"></span>
+        <div class="tl-logo" aria-hidden="true">S</div>
+        <div class="tl-body">
           <h3>Founder &amp; Owner</h3>
-          <p class="org">Shades_bw</p>
-          <ul>
-            <li>Analysed customer purchasing behaviour in Python and SQL and tested pricing hypotheses, leading to a pricing strategy that raised profit margins by 15%.</li>
-            <li>Ran A/B tests across 12+ Instagram campaigns, which contributed to a 20% lift in sales conversion and 35% follower growth.</li>
-            <li>Built Tableau reporting and stock monitoring that matched inventory to demand, reducing stock-outs by 40%.</li>
-          </ul>
+          <p class="tl-meta">Shades_bw · Remote <span>| Nov 2022 – present</span></p>
+          <p class="tl-sum">Run my own business on data: pricing tests, A/B-tested campaigns and demand-driven inventory.</p>
+          <details>
+            <summary><span class="more">More</span><span class="less">Less</span></summary>
+            <ul>
+              <li>Analysed customer purchasing behaviour in Python and SQL and tested pricing hypotheses, leading to a pricing strategy that raised profit margins by 15%.</li>
+              <li>Ran A/B tests across 12+ Instagram campaigns, which contributed to a 20% lift in sales conversion and 35% follower growth.</li>
+              <li>Built Tableau reporting and stock monitoring that matched inventory to demand, reducing stock-outs by 40%.</li>
+            </ul>
+          </details>
         </div>
-      </div>
-      <div class="role">
-        <div class="when">Nov 2022 – Jan 2023<br>Gaborone, Botswana</div>
-        <div>
+      </li>
+      <li class="tl-item">
+        <span class="tl-dot" aria-hidden="true"></span>
+        <div class="tl-logo" aria-hidden="true">B</div>
+        <div class="tl-body">
           <h3>Data &amp; Marketing Intern</h3>
-          <p class="org">Brainstream</p>
-          <ul>
-            <li>Analysed survey data from 20+ educational institutions with hypothesis testing to prioritise courses; the promoted courses saw a 22% enrolment increase.</li>
-            <li>Consolidated 5 data sources into central SQL reporting, and automated 14 Excel tasks with VBA, saving 8+ hours a week.</li>
-          </ul>
+          <p class="tl-meta">Brainstream · Gaborone, Botswana <span>| Nov 2022 – Jan 2023</span></p>
+          <p class="tl-sum">Used survey analysis and hypothesis testing to decide which courses to promote, lifting their enrolment by 22%.</p>
+          <details>
+            <summary><span class="more">More</span><span class="less">Less</span></summary>
+            <ul>
+              <li>Analysed survey data from 20+ educational institutions with hypothesis testing to prioritise courses; the promoted courses saw a 22% enrolment increase.</li>
+              <li>Consolidated 5 data sources into central SQL reporting, and automated 14 Excel tasks with VBA, saving 8+ hours a week.</li>
+            </ul>
+          </details>
         </div>
-      </div>
-    </div>
+      </li>
+    </ol>
 
     <p class="sub-h">Competitions &amp; collaboration</p>
     <div class="comps">
