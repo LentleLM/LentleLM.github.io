@@ -144,10 +144,10 @@
   .quote { margin: 0; background: var(--accent-soft); border-left: 4px solid var(--accent); border-radius: 14px; padding: 22px 24px; }
   .quote p { font: italic 500 20px/1.45 Fraunces, Georgia, serif; color: var(--ink); margin: 0 0 10px; }
   .quote cite { font-style: normal; font-size: 14px; color: var(--muted); }
-  .lz-card { aspect-ratio: 16/10; border-radius: 12px; background: radial-gradient(120% 90% at 85% 0%, rgba(255,107,94,.35), rgba(255,107,94,0) 60%), #0E1014;
-             color: #ECE8E1; display: flex; flex-direction: column; justify-content: center; gap: 14px; padding: 32px; box-sizing: border-box; }
+  .lz-card { aspect-ratio: 16/10; border-radius: 12px; background: radial-gradient(120% 90% at 85% 0%, rgba(47,107,255,.55), rgba(47,107,255,0) 60%), linear-gradient(135deg, #071433, #0D2259);
+             color: #F2F6FF; display: flex; flex-direction: column; justify-content: center; gap: 14px; padding: 32px; box-sizing: border-box; }
   .lz-card .lz-name { font: 700 44px/1 Fraunces, Georgia, serif; letter-spacing: -.02em; }
-  .lz-card .lz-line { font: italic 400 19px/1.4 Fraunces, Georgia, serif; color: #C9CED6; }
+  .lz-card .lz-line { font: italic 400 19px/1.4 Fraunces, Georgia, serif; color: #B9CBF2; }
   .lz-card svg { width: 100%; height: 48px; }
   .about-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 40px; align-items: start; }
   .about-grid p { color: var(--ink-2); margin: 0 0 16px; font-size: 18px; }
@@ -413,7 +413,7 @@
       <figure>
         <div class="lz-card" role="img" aria-label="Lazarus logo card with a heartbeat line">
           <span class="lz-name">Lazarus</span>
-          <svg viewBox="0 0 400 48" aria-hidden="true"><polyline points="0,24 150,24 162,24 172,6 186,42 198,14 208,24 400,24" fill="none" stroke="#FF6B5E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></polyline></svg>
+          <svg viewBox="0 0 400 48" aria-hidden="true"><polyline points="0,24 150,24 162,24 172,6 186,42 198,14 208,24 400,24" fill="none" stroke="#3EE0FF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></polyline></svg>
           <span class="lz-line">The team that gives dead cars and dead leads an afterlife.</span>
         </div>
         <figcaption>Hackathon 2026 · theme: Afterlife · team of five.</figcaption>
@@ -424,11 +424,11 @@
         <p>Dealers lose money quietly: calls go to voicemail, trade-ins are scrapped with good parts inside, and customers wait weeks for a part nobody tells them about. Lazarus is one assistant over the dealer’s data that brings that value back, and a person approves every action.</p>
         <dl>
           <dt>My role</dt>
-          <dd>Product and business analyst. I researched dealer pain points, defined the business rules, designed the shared database and led the pitch.</dd>
+          <dd>Product and business analyst. I researched dealer pain points, defined the business rules, designed the shared database, and built and led the pitch with an interactive demo deck.</dd>
           <dt>What I built</dt>
-          <dd>The SQLAlchemy data model the team’s modules share: leads with a class, status and source, customer texting consent, service status history, donor cars and parts with fitment, employee assignments, and AI keys encrypted at rest. Plus realistic demo data, the queries behind the agents, and the README and ERD.</dd>
+          <dd>The SQLAlchemy data model the team’s modules share: leads with a class, status and source, customer texting consent, service status history, donor cars and their reusable parts, employee assignments, and AI keys encrypted at rest. I simplified it by removing a fitment table nothing used. Plus realistic demo data, the queries behind the agents, and the README and ERD.</dd>
           <dt>What the team shipped</dt>
-          <dd>Agent workflows that revive quiet leads and flag trade-ins, a parts-reuse module that matches used parts from trade-ins with confidence scores and locked human approvals, and a staff console, backed by over 100 automated tests.</dd>
+          <dd>A staff console with a daily briefing, lead revival with guardrails (it won’t offer a car that’s sold), service delays with faster donor parts, an approvals queue and an AI secretary call. Plus a parts-reuse module that decodes a trade-in’s VIN, matches its parts to repairs, and sends part requests to partner dealers to accept or decline. Backed by over 100 automated tests.</dd>
           <dt>What it shows</dt>
           <dd>Turning a vague business problem into requirements and a data model, keeping five people’s work consistent, and finding and fixing an integration bug the night before the demo.</dd>
         </dl>
