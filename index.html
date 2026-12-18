@@ -85,10 +85,14 @@
   .strength-track { height: 10px; background: var(--tag); border-radius: 999px; overflow: hidden; }
   .strength-fill { height: 100%; background: var(--accent); border-radius: 999px; }
   .strength-row b { font: 500 13px/1 "JetBrains Mono", monospace; color: var(--ink); text-align: right; }
-  .kudos { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .kudos { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; align-items: start; }
   .kudo { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 22px 24px;
           display: flex; flex-direction: column; gap: 14px; box-shadow: var(--shadow); }
-  .kudo blockquote { margin: 0; font: italic 500 18px/1.5 Fraunces, Georgia, serif; color: var(--ink); }
+  .kudo blockquote { margin: 0; font: italic 500 19px/1.5 Fraunces, Georgia, serif; color: var(--ink); }
+  .kudo blockquote.long { font-size: 16.5px; line-height: 1.55; }
+  .kudo .rel { display: inline-block; font: 600 11.5px/1 Inter, sans-serif; letter-spacing: .04em; text-transform: uppercase;
+               color: var(--accent-strong); background: var(--accent-soft); border-radius: 999px; padding: 5px 10px; }
+  .kudo .where { margin: -6px 0 0; font-size: 13.5px; color: var(--muted); line-height: 1.45; }
   .kudo .tags { margin: 0; }
   .kudo figcaption { display: flex; align-items: center; gap: 12px; margin-top: auto; }
   .kudo .avatar { width: 40px; height: 40px; border-radius: 999px; background: var(--accent-soft); color: var(--accent-strong);
@@ -97,7 +101,7 @@
   .kudo .who span { font-size: 13px; color: var(--muted); }
   .kudo .who a { color: inherit; }
   .kudo .context { font: 500 12px/1.3 "JetBrains Mono", monospace; color: var(--accent); text-transform: uppercase; letter-spacing: .06em; }
-  .kudo-head { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
+  .kudo-head { display: flex; justify-content: space-between; gap: 12px; align-items: center; }
   .kudo .date { font: 500 12px/1.3 "JetBrains Mono", monospace; color: var(--muted); white-space: nowrap; }
   .verified { display: inline-flex; align-items: center; gap: 4px; margin-top: 4px; font-size: 12px; font-weight: 600;
               color: #1F6F43; background: #E5F4EB; border-radius: 999px; padding: 2px 9px; width: fit-content; }
@@ -302,7 +306,8 @@
     .hero-grid { grid-template-columns: 1fr; gap: 36px; }
     .portrait { max-width: 260px; order: -1; }
     .stats { grid-template-columns: 1fr; }
-    .skills, .about-grid, .comps, .quotes, .awards, .kudos { grid-template-columns: 1fr; }
+    .skills, .about-grid, .comps, .quotes, .awards { grid-template-columns: 1fr; }
+    .kudos { grid-template-columns: 1fr; }
     .strength-row { grid-template-columns: 110px 1fr 24px; }
     .award { grid-template-columns: 64px 1fr; gap: 14px; }
     .award img { width: 64px; height: 64px; }
@@ -675,7 +680,8 @@
     <div class="kudos" id="kudos-list" aria-live="polite">
       <!-- Shown until the Google Sheet is connected, or if it can't be reached. -->
       <figure class="kudo">
-        <div class="kudo-head"><span class="context">Worked together · Geotab</span><span class="date">Dec 2025</span></div>
+        <div class="kudo-head"><span class="rel">Worked together</span><span class="date">Dec 2025</span></div>
+        <p class="where">Geotab</p>
         <blockquote>“Lentle is naturally curious, a trait that is essential when solving real-world problems using data. She is approachable, collaborative, and communicates effectively.”</blockquote>
         <figcaption>
           <span class="avatar" aria-hidden="true">CC</span>
@@ -744,6 +750,26 @@ var KUDOS_FORM_URL = "https://forms.gle/LUBkn6wcJ5oAB1VG8";
     return name.split(/\s+/).filter(Boolean).slice(0, 2).map(function (p) { return p[0].toUpperCase(); }).join("");
   }
 
+  // "Detail-Oriented", "detail-oriented " and "DETAIL-ORIENTED" all become "Detail-oriented",
+  // so the same strength is counted once. Acronyms such as SQL stay in capitals.
+  function tidy(str) {
+    str = (str || "").trim().replace(/\s+/g, " ");
+    if (!str) return "";
+    str = str.split(" ").map(function (w) {
+      return w.length > 1 && w === w.toUpperCase() && /[A-Z]/.test(w) && w.length <= 4 ? w : w.toLowerCase();
+    }).join(" ");
+    return str.charAt(0).toUpperCase() + str.slice(1);
+  }
+
+  // Order: those who supervised or taught Lentle first, then colleagues, then peers; newest first within each
+  var WEIGHT = ["manager", "supervisor", "professor", "instructor", "mentor", "worked together",
+                "teaching assistant", "hackathon", "competition", "classmate", "club", "volunteer"];
+  function weight(how) {
+    how = (how || "").toLowerCase();
+    for (var i = 0; i < WEIGHT.length; i++) if (how.indexOf(WEIGHT[i]) !== -1) return i;
+    return WEIGHT.length;
+  }
+
   // Only organisation emails earn the badge: a Gmail address proves nothing about where someone works
   var PERSONAL = ["gmail.com", "googlemail.com", "hotmail.com", "hotmail.ca", "outlook.com", "live.com", "live.ca",
                   "msn.com", "yahoo.com", "yahoo.ca", "icloud.com", "me.com", "aol.com", "proton.me", "protonmail.com", "gmx.com"];
@@ -780,18 +806,21 @@ var KUDOS_FORM_URL = "https://forms.gle/LUBkn6wcJ5oAB1VG8";
       var tally = {};
       list.textContent = "";
 
-      rows.slice(1).forEach(function (r) {
+      var body = rows.slice(1).map(function (r, i) { return { r: r, i: i }; });
+      body.sort(function (a, b) { return weight(get(a.r, "how")) - weight(get(b.r, "how")) || a.i - b.i; });
+      body.map(function (x) { return x.r; }).forEach(function (r) {
         var name = get(r, "name"), quote = get(r, "quote");
         if (!name || !quote) return;
         var card = el("figure", "kudo");
-        var context = [get(r, "how"), get(r, "where")].filter(Boolean).join(" · ");
         var head = el("div", "kudo-head");
-        head.appendChild(el("span", "context", context));
+        head.appendChild(el("span", "rel", get(r, "how") || "Kudos"));
         if (get(r, "date")) head.appendChild(el("span", "date", get(r, "date")));
         card.appendChild(head);
-        card.appendChild(el("blockquote", null, "“" + quote.replace(/^["“]|["”]$/g, "") + "”"));
+        if (get(r, "where")) card.appendChild(el("p", "where", get(r, "where")));
+        var text = quote.replace(/^["“]+|["”]+$/g, "");
+        card.appendChild(el("blockquote", text.length > 160 ? "long" : null, "“" + text + "”"));
 
-        var strengths = get(r, "strengths").split(",").map(function (s) { return s.trim(); }).filter(Boolean);
+        var strengths = get(r, "strengths").split(",").map(tidy).filter(Boolean);
         if (strengths.length) {
           var ul = el("ul", "tags");
           strengths.forEach(function (s) { ul.appendChild(el("li", null, s)); tally[s] = (tally[s] || 0) + 1; });
